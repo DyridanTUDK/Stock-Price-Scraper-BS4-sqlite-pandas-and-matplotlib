@@ -7,9 +7,7 @@ DB_PATH = "stock.db"
 STOCK_NAME = "US500"
 REFRESH_SECONDS = 1
 
-# -------------------------------
-# Function to fetch latest data
-# -------------------------------
+
 def load_data():
     conn = sqlite3.connect(DB_PATH)
     df = pd.read_sql_query(
@@ -27,9 +25,6 @@ def load_data():
     return df
 
 
-# -------------------------------
-# Matplotlib setup
-# -------------------------------
 fig, ax = plt.subplots()
 
 def update(frame):
@@ -46,9 +41,6 @@ def update(frame):
     plt.tight_layout()
 
 
-# -------------------------------
-# Start animation
-# -------------------------------
 ani = FuncAnimation(
     fig,
     update,
@@ -56,3 +48,4 @@ ani = FuncAnimation(
 )
 
 plt.show()
+
